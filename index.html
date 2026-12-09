@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF9F5">
+<title>值班排班表 · 工作室</title>
+<meta name="description" content="填人员和周期，自动排出公平的值班表，周末可加人，导出 Excel 或直接打印。单位内部排班的演示版。">
+<meta name="application-name" content="值班排班表">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="值班排班表">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23CC785C'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='8' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='8' y='18' width='6' height='6' fill='%23FAF9F5'/%3E%3Crect x='18' y='18' width='6' height='6' fill='none' stroke='%23FAF9F5' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=20261209c">
+<link rel="stylesheet" href="assets/tool.css?v=20261209c">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<a class="skip mono" href="#main">跳到正文</a>
+
+<header class="app-top">
+  <div class="wrap nav">
+    <a class="brand" href="https://studio.jevious.top/" aria-label="工作室 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30"/>
+        <rect x="8" y="8" width="6" height="6" fill="currentColor"/><rect x="18" y="8" width="6" height="6" fill="currentColor"/><rect x="8" y="18" width="6" height="6" fill="currentColor"/><rect x="18.9" y="18.9" width="4.2" height="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>
+        <span class="brand-name">工作室</span>
+        <span class="brand-sub">GOV / ENTERPRISE</span>
+      </span>
+    </a>
+    <span class="app-title">值班排班表</span>
+    <div class="nav-tools">
+      <a class="ghost-link" href="https://studio.jevious.top/">
+        <span>返回官网</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app-main">
+  <div class="wrap">
+    <div class="app-head">
+      <h1>排班表这种事，<em>不该每周手排一遍</em>。</h1>
+      <p class="lede">手工排最常出的两件事：有人一个月被排五次，有人一次没轮上，还有人连着值三天。这里按已经排过的次数往后轮，周末自动加人，排完直接出表。</p>
+      <div class="tl-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.2v4M8 4.9v.9"/></svg>
+        <span>名单和电话都是示例。改人数、删人加人、换周期，点「重新排班」就重算一遍。八个人排四周，每人八次，差不过一次。</span>
+      </div>
+    </div>
+
+    <div class="tl-stage">
+      <aside class="tl-panel" aria-label="排班设置">
+        <div class="tl-panel-h"><b>排班设置</b><span>Step 01</span></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rsStart">起始日期</label>
+            <input id="rsStart" name="start" type="date" value="2026-12-07">
+          </div>
+          <div class="field">
+            <label for="rsWeeks">排几周</label>
+            <select id="rsWeeks">
+              <option value="2">2 周</option>
+              <option value="4" selected>4 周</option>
+              <option value="8">8 周</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rsPerDay">每天值班人数</label>
+          <select id="rsPerDay">
+            <option value="1">1 人</option>
+            <option value="2" selected>2 人</option>
+            <option value="3">3 人</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="rsWeekend" name="weekend" aria-label="周末多排 1 人" checked>周末多排 1 人</label>
+        <div class="field">
+          <label for="rsList">值班人员</label>
+          <textarea id="rsList" spellcheck="false">张建国,13800001101
+李海涛,13800001102
+王丽娟,13800001103
+陈志强,13800001104
+赵明远,13800001105
+刘 洋,13800001106
+孙晓红,13800001107
+周文斌,13800001108</textarea>
+          <span class="hint">每行一人，格式「姓名,电话」。电话可以不填。</span>
+        </div>
+        <div class="btn-row col">
+          <button class="btn" type="button" id="rsRun">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13 8A5 5 0 1 1 8 3M8 3V1M8 3l2 1.6"/></svg>
+            重新排班
+          </button>
+          <button class="btn ghost sm" type="button" id="rsCsv">导出表格（Excel 可打开）</button>
+          <label class="btn ghost sm" for="rsFile">导入 CSV<input id="rsFile" type="file" data-csv-target="#rsList" accept=".csv,.txt,.tsv" hidden></label>
+          <button class="btn ghost sm" type="button" id="rsPrint">打印上墙</button>
+        </div>
+      </aside>
+
+      <h3 class="sr-only">输出预览</h3>
+      <section class="tl-output" aria-live="polite">
+        <div class="tl-bar">
+          <span class="tl-hint" id="rsRange">共 <b>0</b> 天 · 0 人</span>
+          <span class="tl-hint">公平轮转 · 已排次数差 ≤ 1</span>
+        </div>
+        <div class="sheet">
+          <div class="sheet-head">
+            <div>
+              <h4 id="rsTitle">值班安排表</h4>
+              <p class="sub" id="rsSub">—</p>
+            </div>
+            <span class="seal">A4 纵向 · 每页 4 周</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th class="num">日期</th><th>星期</th><th>值班人员 / 联系电话</th></tr>
+            </thead>
+            <tbody id="rsBody"></tbody>
+          </table>
+          <div class="rs-sum" id="rsSum"></div>
+          <div class="sheet-foot">
+            <span>值班人员因故不能到岗的，须提前一天报办公室调班</span>
+            <span id="rsFoot">—</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="app-foot">
+<nav class="tool-switch" aria-label="小工具切换">
+      <span class="lb">更多小工具</span>
+        <a href="https://zhangshaohua12138.github.io/studio-material/">会议物料</a>
+        <a href="https://zhangshaohua12138.github.io/studio-checkin/">扫码签到</a>
+        <a href="./" aria-current="page">值班排班</a>
+        <a href="https://zhangshaohua12138.github.io/studio-track/">办事进度</a>
+        <a href="https://zhangshaohua12138.github.io/studio-survey/">满意度问卷</a>
+        <a href="https://zhangshaohua12138.github.io/studio-buzzer/">现场抢答</a>
+        <a href="https://zhangshaohua12138.github.io/studio-cert/">证书生成</a>
+        <a href="https://zhangshaohua12138.github.io/studio-lottery/">抽奖摇号</a>
+        <a href="https://zhangshaohua12138.github.io/studio-merge/">名单合并</a>
+        <a href="https://zhangshaohua12138.github.io/studio-wheel/">幸运大转盘</a>
+        <a href="https://zhangshaohua12138.github.io/studio-scratch/">刮刮卡</a>
+      <button class="btn ghost sm tool-print" type="button" data-print>打印当前结果</button>
+    </nav>
+      <p class="app-copy">© 2026 工作室 · 演示数据，不采集信息 · <a href="https://studio.jevious.top/">studio.jevious.top</a></p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/main.js?v=20261209d"></script>
+<script src="assets/tool-roster.js?v=20261204a"></script>
+</body>
+</html>
