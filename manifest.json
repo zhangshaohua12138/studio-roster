@@ -1,14 +1,14 @@
 {
   "name": "值班排班表 · 工作室",
   "short_name": "值班排班表",
-  "description": "填人员和周期，自动排出公平的值班表，周末可加人，导出 Excel 或直接打印。单位内部排班的演示版。",
+  "description": "填人员池和周期，按累计班次公平轮转自动排班；节假日可跳过或加倍，支持手动换班、统计、导出 Excel 与打印月历式排班表。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#05070A",
-  "theme_color": "#05070A",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
   "icons": [
     {
       "src": "assets/app-icon-192.png",

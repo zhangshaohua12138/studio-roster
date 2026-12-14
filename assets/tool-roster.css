@@ -1,0 +1,105 @@
+/* 值班排班表专用样式：人员池、月历网格、统计条
+   共享的 style.css / tool.css 只读，这里只补本页需要的部分 */
+
+/* ---------- 数据层模式标记 ---------- */
+.store-badge{font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); border:1px solid var(--line); padding:3px 6px; white-space:nowrap}
+.store-badge[data-mode="remote"]{color:#2f7a4e; border-color:#9ccfae; background:rgba(93,184,114,.10)}
+
+/* ---------- 人员池 ---------- */
+.rs-sub-h{margin-top:16px}
+.rs-people{display:grid; gap:6px}
+.rs-person{border:1px solid var(--line); background:var(--bg-2); padding:7px 8px}
+.rs-person[data-off="1"]{opacity:.5}
+.rs-person-h{display:flex; align-items:center; gap:6px}
+.rs-person-h input{min-width:0; background:transparent; border:1px solid transparent; padding:3px 5px; font-size:13px}
+.rs-person-h input.rs-name{flex:1 1 40%}
+.rs-person-h input.rs-phone{flex:1 1 45%; font-family:var(--mono); font-size:11px; color:var(--muted)}
+.rs-person-h input:focus{background:var(--bg); border-color:var(--accent)}
+.rs-person-h button{width:20px; height:20px; padding:0; line-height:1; font-size:13px;
+  border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer}
+.rs-person-h button:hover{border-color:#b4552e; color:#b4552e}
+
+/* 星期偏好：7 个方形小开关 */
+.rs-days{display:flex; gap:3px; margin-top:6px; align-items:center}
+.rs-days .lb{font-family:var(--mono); font-size:9px; letter-spacing:.06em; color:var(--muted); margin-right:2px}
+.rs-days button{flex:1 1 0; min-width:0; height:20px; padding:0; font-size:11px;
+  border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer}
+.rs-days button[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--ink)}
+.rs-days button[aria-pressed="false"]{text-decoration:line-through}
+.rs-off{display:flex; align-items:center; gap:4px; margin-top:5px;
+  font-family:var(--mono); font-size:10px; color:var(--muted)}
+.rs-off input{width:13px; height:13px; accent-color:var(--accent)}
+
+.rs-run-row{margin-top:14px}
+
+/* ---------- 月历网格 ---------- */
+.rs-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px;
+  background:var(--line); border:1px solid var(--line)}
+.rs-wd{background:var(--surface); font-family:var(--mono); font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted); text-align:center; padding:5px 2px}
+.rs-wd.we{color:var(--accent)}
+.rs-cell{background:var(--bg); min-height:76px; padding:5px 5px 6px; display:flex; flex-direction:column; gap:4px}
+.rs-cell.out{background:var(--bg-2); opacity:.45}
+.rs-cell.off{background:repeating-linear-gradient(45deg, var(--bg-2), var(--bg-2) 6px, var(--bg) 6px, var(--bg) 12px)}
+.rs-cell.today{box-shadow:inset 0 0 0 1px var(--accent)}
+.rs-day{display:flex; align-items:baseline; gap:4px}
+.rs-day b{font-family:var(--mono); font-size:12px; font-weight:600}
+.rs-day span{font-size:10px; color:var(--muted)}
+.rs-tag{font-family:var(--mono); font-size:9px; letter-spacing:.04em; padding:1px 3px;
+  border:1px solid var(--line); color:var(--muted); margin-left:auto}
+.rs-tag.off{color:#9c2b2b; border-color:#e2c4c4}
+.rs-tag.dbl{color:var(--accent); border-color:var(--accent)}
+
+.rs-chips{display:grid; gap:3px}
+.rs-chip{display:block; width:100%; text-align:left; padding:3px 5px; font-size:12px; line-height:1.3;
+  border:1px solid var(--line); background:var(--bg-2); color:var(--ink); cursor:pointer;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rs-chip:hover{border-color:var(--accent)}
+.rs-chip.sel{background:var(--accent); border-color:var(--accent); color:#fff}
+.rs-chip.empty{border-style:dashed; color:var(--muted); font-family:var(--mono); font-size:10px; cursor:default}
+
+/* ---------- 汇总 / 统计 ---------- */
+.rs-sum{margin:12px 0 0; font-size:12px; color:var(--muted); line-height:1.7}
+.rs-sum b{color:var(--ink); font-family:var(--mono)}
+
+.rs-stat-sheet{margin-top:14px}
+.rs-stats{display:grid; gap:7px; padding-top:4px}
+.rs-stat{display:grid; grid-template-columns:76px minmax(0,1fr) 78px; gap:8px; align-items:center; font-size:12px}
+.rs-stat .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rs-stat .bar{height:9px; background:var(--bg-2); border:1px solid var(--line); display:flex}
+.rs-stat .bar i{display:block; height:100%; background:var(--accent)}
+.rs-stat .bar i.we{background:#1c7a49}
+.rs-stat .num{font-family:var(--mono); font-size:11px; color:var(--muted); text-align:right; white-space:nowrap}
+.rs-stats .empty{color:var(--muted); font-size:12px; padding:6px 0}
+
+/* ---------- 使用说明 ---------- */
+.rs-help{margin-top:18px; border-top:1px solid var(--line); padding-top:12px}
+.rs-help summary{cursor:pointer; font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted)}
+.rs-help summary:hover{color:var(--ink)}
+.rs-help-body ol{margin:10px 0 0; padding-left:18px; font-size:13px; line-height:1.85; color:var(--muted)}
+.rs-help-body b{color:var(--ink); font-weight:600}
+
+/* ---------- 打印：只留网格与统计，A4 纵向 ---------- */
+@media print{
+  @page{size:A4 portrait; margin:10mm}
+  .app-top,.tl-panel,.tool-switch,.rs-help,.progress,.skip,.store-badge{display:none !important}
+  .tl-stage{display:block !important}
+  .wrap{max-width:none !important; padding:0 !important}
+  .sheet{border:none !important; box-shadow:none !important; break-inside:avoid}
+  .rs-stat-sheet{break-before:auto}
+  .rs-cell{min-height:64px}
+  .rs-chip{background:transparent !important; color:#000 !important; border-color:#bbb !important}
+  .rs-chip.sel{background:#eee !important; color:#000 !important}
+  .rs-grid{background:#bbb}
+}
+
+/* ---------- 手机 ---------- */
+@media (max-width:720px){
+  .store-badge{display:none}
+  .rs-cell{min-height:64px; padding:4px 3px}
+  .rs-chip{font-size:11px; padding:2px 3px}
+  .rs-wd{font-size:9px; letter-spacing:0}
+  .rs-stat{grid-template-columns:60px minmax(0,1fr) 64px}
+}
