@@ -1,17 +1,13 @@
-/* 值班排班的数据层：window.RosterStore
- * 业务代码只通过它读写，不直接使用 localStorage。
- * 存储内容：
- *   state:'state'     —— 周期设置、人员池、节假日
- *   state:'schedule'  —— 当前排班结果（含生成时间与手动调整标记）
- *   items:history     —— 每次生成的留档（供以后追溯）
+/* roster 的数据层：window.RosterStore
+ * 统一实现在 assets/studio-store.js —— 本地优先，连得上 studio.jevious.top 就多人共享。
+ * 六件套：get(key) / set(key,val) / list(collection) / push(collection,item) / remove(collection,id) / clear(collection?)
+ * 全部返回 Promise；重复调用安全，业务代码不碰 localStorage。
  */
 (function () {
   'use strict';
   if (!window.StudioStore) {
-    if (window.console && console.warn) console.warn('store-base.js 未加载，RosterStore 不可用');
+    if (window.console && console.warn) console.warn('assets/studio-store.js 未加载，RosterStore 不可用');
     return;
   }
-  window.RosterStore = window.StudioStore.create('roster', {
-    defaults: { state: null, schedule: null }
-  });
+  window.RosterStore = window.StudioStore.create('roster');
 })();

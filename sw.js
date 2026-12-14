@@ -1,16 +1,16 @@
 /* 离线缓存：只缓存本站静态资源，网络请求失败时回退缓存 */
-var CACHE = 'studio-roster-v20261214d';
+var CACHE = 'studio-roster-v20261214l';
 var ASSETS = [
   './',
+  './assets/studio-store.js?v=20261214l',
   './index.html',
   './manifest.json',
-  './assets/style.css?v=20261214d',
-  './assets/tool.css?v=20261214d',
-  './assets/tool-roster.css?v=20261214d',
-  './assets/main.js?v=20261214d',
-  './assets/store-base.js?v=20261214d',
-  './assets/store-roster.js?v=20261214d',
-  './assets/tool-roster.js?v=20261214d',
+  './assets/style.css?v=20261214l',
+  './assets/tool.css?v=20261214l',
+  './assets/tool-roster.css?v=20261214l',
+  './assets/main.js?v=20261214l',
+  './assets/store-roster.js?v=20261214l',
+  './assets/tool-roster.js?v=20261214l',
   './assets/app-icon-192.png',
   './assets/app-icon-512.png'
 ];
