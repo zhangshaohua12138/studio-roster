@@ -38,7 +38,7 @@
   background:var(--line); border:1px solid var(--line)}
 .rs-wd{background:var(--surface); font-family:var(--mono); font-size:10px; letter-spacing:.1em;
   text-transform:uppercase; color:var(--muted); text-align:center; padding:5px 2px}
-.rs-wd.we{color:var(--accent)}
+.rs-wd.we{color:var(--accent-text)}
 .rs-cell{background:var(--bg); min-height:76px; padding:5px 5px 6px; display:flex; flex-direction:column; gap:4px}
 .rs-cell.out{background:var(--bg-2); opacity:.45}
 .rs-cell.off{background:repeating-linear-gradient(45deg, var(--bg-2), var(--bg-2) 6px, var(--bg) 6px, var(--bg) 12px)}
@@ -49,7 +49,7 @@
 .rs-tag{font-family:var(--mono); font-size:9px; letter-spacing:.04em; padding:1px 3px;
   border:1px solid var(--line); color:var(--muted); margin-left:auto}
 .rs-tag.off{color:#9c2b2b; border-color:#e2c4c4}
-.rs-tag.dbl{color:var(--accent); border-color:var(--accent)}
+.rs-tag.dbl{color:var(--accent-text); border-color:var(--accent)}
 
 .rs-chips{display:grid; gap:3px}
 .rs-chip{display:block; width:100%; text-align:left; padding:3px 5px; font-size:12px; line-height:1.3;
