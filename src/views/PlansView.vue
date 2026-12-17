@@ -88,7 +88,12 @@ async function remove(plan) {
       <el-button type="primary" :icon="Plus" @click="resetForm(); dialog = true">新建排班计划</el-button>
     </div>
 
-    <div v-loading="loading" class="plan-grid">
+    <div v-if="!loading && !plans.length" class="empty-card">
+      <el-empty description="还没有排班计划，建一个开始自动轮排" :image-size="88">
+        <el-button type="primary" :icon="Plus" @click="resetForm(); dialog = true">新建排班计划</el-button>
+      </el-empty>
+    </div>
+    <div v-else v-loading="loading" class="plan-grid">
       <article v-for="plan in plans" :key="plan.id" class="plan-card" @click="emit('open-plan', plan, 'schedule')">
         <div class="plan-head">
           <span class="stat-icon blue"><el-icon><Calendar /></el-icon></span>
@@ -113,7 +118,6 @@ async function remove(plan) {
           <el-button type="danger" link :icon="Delete" @click="remove(plan)">删除</el-button>
         </div>
       </article>
-      <el-empty v-if="!loading && !plans.length" description="还没有排班计划，点右上角新建一个" />
     </div>
 
     <el-dialog v-model="dialog" title="新建排班计划" width="min(560px, 94vw)">
@@ -147,8 +151,15 @@ async function remove(plan) {
 </template>
 
 <style scoped>
-.plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 16px; align-items: stretch; }
+.empty-card {
+  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(190, 215, 248, 0.6);
+  border-radius: 18px; box-shadow: 0 10px 30px -14px rgba(47, 123, 255, 0.22);
+  min-height: 320px; display: grid; place-items: center;
+}
+.toolbar .muted { flex: 1 1 300px; line-height: 1.6; }
 .plan-card {
+  height: 100%; display: flex; flex-direction: column; min-width: 0;
   background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(190, 215, 248, 0.6);
   border-radius: 18px; padding: 18px; cursor: pointer;
   box-shadow: 0 10px 30px -14px rgba(47, 123, 255, 0.25);
@@ -159,7 +170,8 @@ async function remove(plan) {
 .plan-title-wrap { min-width: 0; }
 .plan-title-wrap h3 { margin: 0 0 3px; font-size: 16.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plan-title-wrap p { margin: 0; }
-.plan-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 6px; font-size: 13px; color: #5b7ba3; }
-.plan-actions { display: flex; align-items: center; gap: 2px; border-top: 1px solid #edf3fc; padding-top: 10px; }
+.plan-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 14px 0 12px; font-size: 13px; color: #5b7ba3; }
+.plan-actions { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; white-space: nowrap; margin-top: auto; border-top: 1px solid #edf3fc; padding-top: 10px; }
+.plan-actions .el-button { white-space: nowrap; flex: none; }
 .spacer { flex: 1; }
 </style>

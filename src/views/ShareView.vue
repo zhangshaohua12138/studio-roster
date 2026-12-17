@@ -10,11 +10,13 @@ const error = ref('')
 const plan = ref(null)
 const keyword = ref('')
 
-onMounted(async () => {
-  try { plan.value = (await api.publicPlan(props.token)).plan }
+async function reload() {
+  loading.value = true; error.value = ''
+  try { plan.value = (await api.publicPlan(props.token)).plan; if (plan.value?.name) document.title = `${plan.value.name} · 值班排班` }
   catch (e) { error.value = e.message }
   finally { loading.value = false }
-})
+}
+onMounted(reload)
 
 const names = computed(() => {
   if (!plan.value) return []
@@ -50,7 +52,7 @@ const todayDuty = computed(() => {
 <template>
   <div class="share-page">
     <div v-loading="loading" class="share-inner">
-      <el-result v-if="error" icon="warning" title="排班链接打不开" :sub-title="error" />
+      <el-result v-if="error" icon="warning" title="排班链接打不开" :sub-title="error"><template #extra><el-button type="primary" size="large" @click="reload">重新加载</el-button></template></el-result>
       <template v-else-if="plan">
         <header class="share-head">
           <p class="eyebrow">工作室 · 值班排班</p>
@@ -99,7 +101,8 @@ const todayDuty = computed(() => {
 
 <style scoped>
 .share-page {
-  min-height: 100dvh; padding: 22px 14px 44px;
+  min-height: 100vh; min-height: 100dvh;
+  padding: calc(22px + env(safe-area-inset-top)) 14px calc(44px + env(safe-area-inset-bottom));
   background:
     radial-gradient(820px 420px at 88% -8%, rgba(147, 197, 253, 0.5), transparent 60%),
     linear-gradient(165deg, #eaf3ff 0%, #f6faff 52%, #e9f2ff 100%);
@@ -115,15 +118,23 @@ const todayDuty = computed(() => {
   box-shadow: 0 10px 26px -14px rgba(47, 123, 255, 0.4);
 }
 .today-label { font-weight: 800; color: #2f7bff; }
-.today-person a { color: #5b7ba3; text-decoration: none; margin-left: 5px; }
+.today-card { font-size: 16px; line-height: 1.7; }
+.today-person a { color: #1663d9; font-weight: 700; text-decoration: none; margin-left: 5px; padding: 6px 2px; }
 .search-card, .sheet-card {
   background: rgba(255, 255, 255, 0.95); border: 1px solid rgba(190, 215, 248, 0.6);
   border-radius: 18px; padding: 18px; margin-bottom: 16px;
   box-shadow: 0 10px 30px -14px rgba(47, 123, 255, 0.22);
 }
 .my-days { margin-top: 14px; }
-.my-title { margin: 0 0 8px; font-weight: 700; }
+.my-title { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; }
 .my-list { display: flex; flex-wrap: wrap; gap: 7px; }
-.my-chip { background: #ffe7f0; color: #a4133c; border: 1px solid #f5b8cf; border-radius: 999px; padding: 3px 12px; font-size: 13px; }
-.foot { text-align: center; }
+.my-chip { background: #ffe7f0; color: #a4133c; border: 1px solid #f5b8cf; border-radius: 999px; padding: 6px 14px; font-size: 14.5px; }
+.foot { text-align: center; font-size: 13.5px; line-height: 1.7; }
+@media (max-width: 640px) {
+  .sheet-card { padding: 12px 8px; }
+  .share-page :deep(.cell) { min-height: 72px; padding: 5px 3px; }
+  .share-page :deep(.cell-date) { font-size: 14px; }
+  .share-page :deep(.chip) { font-size: 12.5px; padding: 2px 5px; word-break: break-all; }
+  .share-page :deep(.shift-name) { font-size: 11.5px; }
+}
 </style>

@@ -69,7 +69,10 @@ async function doImport() {
       </div>
 
       <div class="sheet-card">
-        <el-table :data="plan.people" empty-text="还没有人员，点「加一个人」或批量导入">
+        <el-table :data="plan.people">
+          <template #empty>
+            <el-empty description="还没有人员，点右上角「加一个人」或批量导入" :image-size="72" />
+          </template>
           <el-table-column label="姓名" min-width="140">
             <template #default="{ row }">
               <el-input v-model="row.name" placeholder="姓名" @change="savePerson(row)" />
@@ -99,7 +102,7 @@ async function doImport() {
           <el-table-column label="已排班次" width="100">
             <template #default="{ row }">{{ plan.stats.counts[row.id]?.total || 0 }} 班</template>
           </el-table-column>
-          <el-table-column label="操作" width="80">
+          <el-table-column label="操作" width="94" fixed="right">
             <template #default="{ row }">
               <el-button type="danger" link :icon="Delete" @click="removePerson(row)">删除</el-button>
             </template>

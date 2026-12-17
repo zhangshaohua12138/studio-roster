@@ -59,7 +59,7 @@ async function save(regenerate) {
 <template>
   <div v-loading="loading">
     <div v-if="form" class="sheet-card">
-      <el-form label-width="96px" style="max-width: 640px">
+      <el-form label-width="96px" class="settings-form">
         <el-form-item label="计划名称"><el-input v-model="form.name" /></el-form-item>
         <el-form-item label="排班周期">
           <el-date-picker v-model="form.range" type="daterange" value-format="YYYY-MM-DD" start-placeholder="开始日期" end-placeholder="结束日期" style="width: 100%" />
@@ -79,17 +79,17 @@ async function save(regenerate) {
           <span class="muted small" style="margin-left: 16px">周末加人</span>
           <el-input-number v-model="form.weekendExtra" :min="0" :max="10" style="margin-left: 8px" />
         </el-form-item>
-        <el-form-item label="节假日">
+        <el-form-item label="节假日" class="span-2">
           <el-input
             v-model="form.holidaysText" type="textarea" :rows="4"
             placeholder="一行一条，可留空：&#10;2027-01-01,休&#10;2027-01-02,休&#10;2027-01-15,加倍"
           />
           <p class="muted small form-hint">「休」当天不排班；「加倍」当天每班人数翻倍（迎检、大客流等）。</p>
         </el-form-item>
-        <el-form-item label="备注">
+        <el-form-item label="备注" class="span-2">
           <el-input v-model="form.note" placeholder="显示在排班表和分享页，如：值班电话 010-xxxx" />
         </el-form-item>
-        <el-form-item>
+        <el-form-item class="span-2">
           <el-button :loading="saving" @click="save(false)">只保存设置</el-button>
           <el-button type="primary" :loading="saving" @click="save(true)">保存并重新排班</el-button>
         </el-form-item>
@@ -106,4 +106,13 @@ async function save(regenerate) {
 .shift-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .shift-row { display: flex; gap: 8px; align-items: center; }
 .form-hint { margin: 6px 0 0; }
+.settings-form { max-width: 640px; }
+@media (min-width: 1024px) {
+  .settings-form {
+    max-width: none; display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 36px;
+  }
+  .settings-form .span-2 { grid-column: 1 / -1; }
+}
 </style>

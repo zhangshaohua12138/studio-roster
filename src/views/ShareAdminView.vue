@@ -58,12 +58,14 @@ async function regenerate() {
 </template>
 
 <style scoped>
-.share-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+.share-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; align-items: stretch; }
 .sheet-card {
+  height: 100%; display: flex; flex-direction: column; min-width: 0;
   background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(190, 215, 248, 0.6);
   border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px -14px rgba(47, 123, 255, 0.22);
 }
+.sheet-card :deep(.qr-card) { margin: auto 0; width: 100%; }
 .card-title { margin: 0 0 10px; font-size: 16px; }
 .desc { line-height: 1.8; margin: 0 0 16px; }
-.actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.actions { display: flex; gap: 10px; margin-top: auto; padding-top: 18px; flex-wrap: wrap; }
 </style>
